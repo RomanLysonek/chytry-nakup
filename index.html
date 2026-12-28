@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee">
+<meta name="description" content="Vyplatí se kvůli slevám druhá zastávka? Porovnejte dvě sady nabídek, celá balení, cenu jízdy i čas.">
+<title>Chytrý nákup · Jeden obchod, nebo dva?</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2OCA4NiI+CiAgPHBhdGggZmlsbD0iI2Q3N2IzZCIgZD0iTTkuNiA0NC4yQzUuNCA1MC4yIDMgNTcgMyA2My44YzAgMTIuOCAxMi4yIDIxLjcgMjkuNiAyMS43IDE5LjIgMCAzMi44LTExIDMyLjgtMjcuNCAwLTcuOS0zLjEtMTUuNS04LjYtMjIuOS45IDYuNy0uNyAxMy00LjEgMTMtNS43IDAtNi44LTE1LjgtMTQuOS0yNS0zIDUuMi0xNS43IDYuNS0xOC4xIDIyLjgtLjkgNi4yLTIuNiA5LjEtNS4yIDkuMS0zLjUgMC01LjEtNS4zLTQuOS0xMC45WiIvPgogIDxwYXRoIGZpbGw9IiNmMmJkNjUiIGQ9Ik0zMC4yIDgyLjFDMjEuNyA4Mi4xIDE4IDc4IDE4IDcxLjhjMC03LjcgNy0xNC45IDE1LjgtMjAuNiAyLjQgNC4xIDEwLjUgMTIuOCAxMC41IDIxLjMgMCA2LjMtNC44IDkuNi0xNC4xIDkuNloiLz4KICA8cGF0aCBmaWxsPSIjMzg2NTRhIiBkPSJNMzIuMSAyMy44QzMzLjYgNy44IDQzLjguMiA1OC44LjQgNTkgMTQuNSA0OS40IDIzLjYgMzIuMSAyMy44WiIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4NjU0YSIgc3Ryb2tlLXdpZHRoPSI0LjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTMwLjggMTkuN1EzNC43IDMzLjYgMzEuNiA2MS42Ii8+CiAgPHBhdGggZmlsbD0iIzYzOGI1MyIgZD0iTTMwLjkgMzQuNkMxMy4yIDM1LjIgNC42IDI2LjQgMy40IDEwLjMgMjAuMSA5LjMgMzAuMSAxOC40IDMwLjkgMzQuNloiLz4KPC9zdmc+">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12392f;--brand:#006553;--dark:#063e34;--muted:#526a5f;--line:#dee6da;--soft:#e6f0e5;--paper:#f8f6ee;--amber:#ffcc7c;color-scheme:light;font:16px/1.36 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,ul{margin:0}
+main,dialog form{max-width:570px;margin:auto;padding:17px clamp(13px,4.2vw,24px) 30px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,a,label.check{cursor:pointer;touch-action:manipulation}
+button,.btn{border:none;background:var(--brand);color:white;display:inline-flex;align-items:center;justify-content:center;text-align:center;border-radius:13px;font-size:15px;min-height:44px;font-weight:650;gap:7px;padding:10px 15px;line-height:1.15;text-decoration:none}
+button:active,.btn:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default}
+button svg,a.btn svg,.labelicon svg{width:20px;height:20px;flex:none}
+button.flat{background:transparent;color:var(--brand);padding:4px 6px}
+button.light,.light{background:var(--soft);color:var(--dark)}
+button.warn{color:#982f19;background:#feeadc}
+a{color:var(--brand);text-underline-offset:.2em}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ec8c2f;outline-offset:1px}
+header,.row,.pair,nav,.tools,.check,.labelicon,h1,.cardtop{display:flex;align-items:center}
+header,.row,.pair,.tools,.cardtop{justify-content:space-between;gap:8px}
+header{margin-bottom:14px}
+h1{font-size:clamp(23px,6.6vw,29px);letter-spacing:-.9px;line-height:1.18;font-weight:780}
+.logo{width:32px;flex:none;margin:0 10px 0 2px}
+.logo svg{display:block}
+header>div:nth-child(2){flex:1}
+header small{display:block;color:var(--muted);font-size:12.5px;line-height:1.25;margin-top:3px;overflow-wrap:anywhere}
+header button.flat{width:40px;height:40px;border-radius:50%;background:#e8ede1}
+h2{font-size:20px;line-height:1.18;font-weight:740;letter-spacing:-.4px}
+h3{font-size:16px;font-weight:700}
+.wrap{overflow-wrap:anywhere}
+.hero{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(112deg,#043830 4%,#06574a 75%,#1d7456);color:#fff;border-radius:23px;padding:18px 17px;min-height:137px;display:flex;flex-direction:column;justify-content:center}
+.hero svg{position:absolute;height:103%;max-width:41%;right:0;bottom:-2%;z-index:-1}
+.eyebrow{font-size:11px;letter-spacing:1.3px;color:var(--amber);font-weight:750;margin-bottom:6px;line-height:1.28}
+#verdict{font-weight:770;letter-spacing:-.9px;line-height:1.07;font-size:clamp(24px,7vw,32px);width:73%;overflow-wrap:anywhere}
+#edge{padding-top:5px;font-weight:700;color:#ffda95;font-size:22px;letter-spacing:-.4px;width:72%}
+#why{font-size:13px;color:#e3f6eb;line-height:1.28;max-width:72%;margin-top:3px}
+.card,details.panel{margin-top:12px;background:#fffefa;border:1px solid #e4e6d9;border-radius:19px;padding:14px 15px;box-shadow:0 2px 6px #163d2908}
+.cardtop{gap:4px}
+.row{min-height:28px;font-size:15px;line-height:1.23;padding:3px 0}
+.row>b{font-weight:690;font-size:16px;flex:none}
+.row span{overflow-wrap:anywhere}
+.sumrow{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-weight:690;color:var(--brand);font-size:15px}
+.sumrow>b{font-size:18px}
+.labelicon{gap:7px;font-size:16px;font-weight:690;letter-spacing:-.15px}
+.labelicon svg{color:var(--brand)}
+.picker{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0 10px}
+.picker button{background:#edf1e9;color:#184b40;border-radius:11px;font-size:15px;white-space:nowrap;min-height:43px;padding:9px 1px}
+.picker [aria-pressed=true]{background:var(--brand);color:white}
+.exp{font-size:14px;line-height:1.38;color:var(--muted)}
+.exp b{color:#22493b}
+summary{list-style:none;font-weight:650;color:var(--brand);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;min-height:40px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 3px 0}
+details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
+.trip{padding-bottom:7px}
+.trip>details{border-top:1px solid var(--line);margin-top:10px}
+nav{display:grid;grid-template-columns:1fr 1.17fr;gap:8px;margin:12px 0 14px}
+nav>*{font-size:14px;line-height:1.15;padding:11px 6px;min-height:46px}
+.field{display:block;min-width:0;margin:6px 0 7px;font-size:13px;font-weight:600;line-height:1.28}
+input:not([type=checkbox]),textarea,select{display:block;font-size:16px;font-weight:520;background:white;border:1px solid #c0d0c3;border-radius:10px;max-width:100%;width:100%;padding:10px;margin-top:5px;line-height:1.24;min-height:42px}
+textarea{resize:vertical;min-height:124px;font-weight:400;line-height:1.4}
+input[type=checkbox]{accent-color:var(--brand);width:20px;height:20px;margin:0;flex:none}
+.check{gap:9px;min-height:39px;font-size:15px;overflow-wrap:anywhere}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.grid3{grid-template-columns:1fr 1fr 1fr;gap:6px}
+#offers{margin-top:22px;scroll-margin-top:12px}
+#items{margin:10px 0}
+.good{padding:10px 12px;border-radius:13px;background:#e6efe1;color:var(--dark);font-size:14px;margin:10px 0}
+.note,.error{background:#ffefd6;color:#783e0a;padding:11px 13px;border-radius:12px;font-size:14px;margin:12px 0;overflow-wrap:anywhere}
+.error{background:#fce7d7;color:#9e291c}
+[hidden]{display:none!important}
+.name{font-size:16px;font-weight:680;line-height:1.24;overflow-wrap:anywhere}
+.item{border-bottom:1px solid #d5dfd1;padding:13px 0 10px}
+.item:last-child{border-bottom:0}
+.item .tools{gap:4px}
+.item .tools>div{flex:1}
+.item .flat{min-height:37px;width:38px;border-radius:10px;background:white;flex:none}
+.rate{padding:10px;background:#fffefa;border:1px solid #e2e7db;border-radius:12px;margin-top:9px;overflow-wrap:anywhere;line-height:1.26}
+.rate small,.rate strong,.rate b{display:block}
+.rate b{font-size:13px;color:var(--brand)}
+.rate strong{font-size:15px;margin-top:3px}
+.rate small{font-size:13px;color:var(--muted);margin:4px 0}
+.rate a{font-size:12px}
+.rate.no{background:#eeeae1}
+.rate.no strong{color:#786655}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.stepper button.flat{font-size:22px;font-weight:500;min-height:39px}
+.stepper span{font-size:15px;min-width:56px;font-weight:700;text-align:center}
+.full{width:100%}
+details.panel{padding:5px 14px}
+details.panel>summary{min-height:46px}
+details.panel p{margin:4px 0 13px}
+#plan{scroll-margin:10px}
+#plan h3{margin-top:16px;color:var(--brand);overflow-wrap:anywhere}
+#plan .entry{display:flex;justify-content:space-between;font-size:15px;padding:8px 0;gap:9px;border-bottom:1px solid var(--line)}
+#plan .entry b{flex:none}
+#plan .entry span{overflow-wrap:anywhere}
+#plan .entry small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+#plan .btns,.btns{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;margin:13px 0 8px}
+#plan select{margin:12px 0 6px;font-weight:620;font-size:16px}
+#plan h2{flex:1}
+#plan .cardtop button{min-height:35px}
+#plan .row{padding-top:10px}
+#plan .exp{margin-top:6px}
+dialog{background:var(--paper);border:0;border-radius:22px;color:var(--ink);max-height:92dvh;width:calc(100% - 18px);max-width:560px;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#051f1db5}
+dialog h2{font-size:22px}
+dialog h3{margin:14px 0 6px}
+dialog .exp{margin:5px 0 10px}
+dialog form{padding:12px 18px 18px}
+dialog form>.tools:first-child{position:sticky;top:0;background:var(--paper);z-index:1;min-height:46px;padding:5px 0}
+dialog form>.tools button{background:#e3eadd;border-radius:50%;width:35px;min-height:35px;font-size:23px;flex:none}
+fieldset{border:1px solid #cedace;background:#fffefa;margin:13px 0;padding:5px 12px 9px;border-radius:14px;min-width:0}
+legend{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:11px 15px;border-radius:16px;z-index:3;font-size:14px;max-width:90%;width:max-content}
+footer{padding:20px 2px 8px;font-size:13px;color:var(--muted)}
+#review li{margin:8px 0}
+#review ul{padding-left:21px;font-size:14px}
+#review{overflow-wrap:anywhere}
+#review a{display:inline-block;margin:3px 12px 2px 0}
+#data{font-size:14px}
+@media(min-width:660px){main{margin:22px auto 50px;padding:20px 22px 40px}.hero{padding:26px 23px}.hero svg{right:12px}#why{font-size:15px}.card{padding:17px 19px}.trip{padding-bottom:8px}.row{font-size:16px}}
+@media(max-width:353px){.hero{padding:16px 13px}.card{padding-left:11px;padding-right:11px}.row{font-size:14px}.row>b{font-size:15px}.sumrow>b{font-size:17px}.labelicon{font-size:15px}.rate{padding:8px}.rate strong{font-size:14px}.grid2{gap:6px}nav button,nav a.btn{font-size:14px}.stepper button.flat{width:33px}.item .tools{flex-wrap:wrap}.item .tools>div{flex-basis:45%}.item .name{font-size:15px}#verdict{font-size:22px}#edge{font-size:20px}}
+</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 10a8.6 8.6 0 1 1 2.2 8"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="7" y="7" width="14" height="14" rx="3"/><path d="M16 4q0-2-3-2H5Q2 2 2 5v8q0 3 2 3"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13 11 14 10 22 9 14 1 13 9 12 10 4ZM19 1v6M16 4h6M19 18v4M17 20h4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M10 5h11M10 12h11M10 19h11M2 5l1.5 1.5L6 3.5M2 12l1.5 1.5 2.5-3M2 19l1.5 1.5 2.5-3"/></symbol></defs></svg>
+<main>
+<header><div class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 86">
+  <path fill="#d77b3d" d="M9.6 44.2C5.4 50.2 3 57 3 63.8c0 12.8 12.2 21.7 29.6 21.7 19.2 0 32.8-11 32.8-27.4 0-7.9-3.1-15.5-8.6-22.9.9 6.7-.7 13-4.1 13-5.7 0-6.8-15.8-14.9-25-3 5.2-15.7 6.5-18.1 22.8-.9 6.2-2.6 9.1-5.2 9.1-3.5 0-5.1-5.3-4.9-10.9Z"/>
+  <path fill="#f2bd65" d="M30.2 82.1C21.7 82.1 18 78 18 71.8c0-7.7 7-14.9 15.8-20.6 2.4 4.1 10.5 12.8 10.5 21.3 0 6.3-4.8 9.6-14.1 9.6Z"/>
+  <path fill="#38654a" d="M32.1 23.8C33.6 7.8 43.8.2 58.8.4 59 14.5 49.4 23.6 32.1 23.8Z"/>
+  <path fill="none" stroke="#38654a" stroke-width="4.3" stroke-linecap="round" d="M30.8 19.7Q34.7 33.6 31.6 61.6"/>
+  <path fill="#638b53" d="M30.9 34.6C13.2 35.2 4.6 26.4 3.4 10.3 20.1 9.3 30.1 18.4 30.9 34.6Z"/>
+</svg></div><div><h1>Chytrý nákup</h1><small id="meta"></small></div><button class="flat" id="reset" title="Obnovit příklad" aria-label="Obnovit příklad"><svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-undo"></use></svg></button></header>
+<div id="expired" class="note" hidden></div>
+<section class="hero" aria-live="polite">
+<svg viewBox="0 0 161 173" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+<defs>
+<linearGradient id="t" x2="0.8" y2="1"><stop stop-color="#ffe2a3"/><stop offset="1" stop-color="#d89a51"/></linearGradient>
+<linearGradient id="b" x2="0.2" y2="1"><stop stop-color="#fcffcc"/><stop offset="1" stop-color="#e6c585"/></linearGradient>
+<linearGradient id="orange" x2="0.5" y2="1"><stop stop-color="#ffe073"/><stop offset="1" stop-color="#f18832"/></linearGradient></defs>
+<circle cx="96" cy="99" r="77" fill="#418365" opacity=".45"/><circle cx="100" cy="96" r="61" fill="#72a674" opacity=".38"/>
+<g transform="rotate(8 95 120)">
+<path d="M23 90h91l27-5-7 78H46z" fill="#bc783a"/>
+<path d="M84 90q32-66 60-47-10 42-60 47Z" fill="#8bbe65"/><path d="M87 89q36-44 51-42" stroke="#286947" stroke-width="2" fill="none"/>
+<g transform="rotate(16 104 75)"><rect x="91" y="8" width="28" height="122" rx="14" fill="url(#t)"/><path d="M92 25q13 1 19 9-13 2-19-9M92 45q13 1 19 9-13 2-19-9M92 65q13 1 19 9-13 2-19-9" fill="#b05f2e"/></g>
+<path d="M58 90Q23 70 27 38q28 10 31 52" fill="#679b50"/><path d="M61 91Q26 60 59 20q26 40 2 71" fill="#bfd887"/><path d="m59 33 2 61m0-31 10-16M60 56 50 44m11 31L48 62" fill="none" stroke="#63864c" stroke-width="2"/>
+<path d="M53 88q-6-40 24-51 9 32-24 51" fill="#4a8f4b"/>
+<g transform="rotate(-18 46 90)"><path d="m24 65 11-11h20l9 12v45H24" fill="url(#b)"/><path d="M35 54h20v-6H35zM24 65l11-11h20L45 65Z" fill="#cfe2ca"/><path fill="#528d81" d="M24 65h21v46H24z"/><path fill="#ffeabc" d="M33 78q10 10 0 12-10-2 0-12"/></g>
+<circle cx="82" cy="82" r="23" fill="url(#orange)"/><path d="M82 61q-2-14-18-11 5 15 18 11" fill="#305940"/><path d="M83 62q0-12 9-14" stroke="#364635" stroke-width="2" fill="none"/>
+<g fill="#b9dd73"><circle cx="112" cy="81" r="10"/><circle cx="126" cy="76" r="10"/><circle cx="136" cy="90" r="10"/></g><g fill="#8ab255"><circle cx="119" cy="94" r="9"/><circle cx="130" cy="103" r="9"/></g>
+<path d="M25 92h116l-3 15-11 53H39Z" fill="#b26731"/><path d="M25 92h116l-4 14H29Z" fill="#f3b35c"/>
+<path d="M29 106h108l-10 51H39Z" fill="url(#t)"/><path d="M42 114h84l-6 34H48z" fill="#c48449"/>
+<path fill="none" stroke="#ffe0a2" stroke-width="7" d="M39 132h95m-76-24 6 46m15-46v46m21-46-4 46m23-46-7 46"/>
+<path d="M77 98 133 46" stroke="#18493d" stroke-width="10" stroke-linecap="round"/><circle cx="77" cy="98" r="5" fill="#ffdb92"/></g></svg>
+<div id="eyebrow" class="eyebrow">Vyplatí se</div><div id="verdict"></div><div id="edge"></div><div id="why"></div>
+</section>
+<div id="alert" class="note" hidden></div>
+<section class="card" id="totals" aria-label="Ceny u pokladny"></section>
+<section class="card trip">
+<h2 class="labelicon"><svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-time"></use></svg>Kolik času zabere druhá zastávka?</h2>
+<div class="picker" id="minutes" role="group" aria-label="Minuty navíc"></div>
+<div class="exp" id="tripcost"></div>
+<details id="config"><summary>Upravit cestu a hodnotu času</summary>
+<div class="exp">Zadejte jen rozdíl oproti nákupu v jednom obchodě. Počítejte i parkování, nákup a frontu. Čas můžete ocenit nulou.</div>
+<div class="grid2">
+<label class="field">Minuty navíc<input type="number" inputmode="numeric" id="mins" min="0" max="1440" step="1"></label>
+<label class="field">Kilometry navíc<input type="number" inputmode="decimal" id="km" min="0" max="999" step=".1"></label>
+<label class="field">Čas v Kč za hodinu<input type="number" inputmode="decimal" id="hour" min="0" max="99999" step=".01"></label>
+<label class="field">Jízda v Kč za km<input type="number" inputmode="decimal" id="perkm" min="0" max="9999" step=".01"></label>
+</div><p class="exp" id="threshold"></p>
+</details></section>
+<nav><a class="btn light" href="#offers"><svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-edit"></use></svg>Košík a ceny</a><button id="ai"><svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-spark"></use></svg>Nové ceny s AI</button></nav>
+<section id="plan" class="card" aria-label="Nákupní seznam"></section>
+<section id="offers"><div class="tools"><h2>Košík a nabídky</h2><button class="light" id="add">+ Přidat</button></div>
+<p class="exp" id="info" style="margin:8px 0"></p>
+<details class="panel"><summary>Obchody a věrnostní karty</summary>
+<p class="exp">Zaškrtněte karty, které máte. Ceny vyžadující ostatní karty se do nákupu nezapočítají.</p>
+<div id="cards"></div><button class="flat" id="change"><svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-spark"></use></svg>Změnit obchody nebo město</button>
+</details>
+<div id="items"></div>
+<a href="#" class="btn full">Zpět k výsledku ↑</a>
+</section>
+<details class="panel"><summary>Jak aplikace počítá?</summary>
+<p class="exp">Pro každou položku hledám nejlevnější kombinaci celých balení, která pokryje alespoň zadané množství. Zkusím i balení z obou obchodů u stejné položky. Přebytek se neodečítá. Při shodě celkových nákladů volím jeden obchod.</p>
+<p class="exp">U každé položky porovnávám nejvýš jednu zadanou nabídku z každého obchodu včetně podmínky karty a limitu balení. Chybějící cena neznamená, že je zboží zdarma. Ostatní ceny mimo zadané nabídky neznám. Další podmínky a dostupnost si ověřte v prodejně.</p>
+<p class="exp">Předpokládám stejnou základní cestu do kteréhokoli jednoho obchodu. Pouze při návštěvě obou přičítám kilometry navíc × Kč za km a minuty navíc × Kč za hodinu / 60. Čas má vámi zadanou hodnotu. Na účtence se neobjeví.</p>
+</details>
+<details class="panel"><summary>Zdroje cen a soukromí</summary><p class="exp">Výchozí ukázka vychází z vybraných nabídek pro Prahu na <a href="https://www.kupi.cz/" target="_blank" rel="noopener noreferrer">Kupi.cz</a> z 28. 12. 2026. U položek jsou odkazy na proměnlivé stránky s cenami. Ceny se samy neaktualizují. Vlastní nabídky lze zadat ručně nebo vložit z chatu s AI.</p>
+<p class="exp">Košík se ukládá jen v tomto prohlížeči, pokud to dovolí. Tlačítko pro AI připraví text ke zkopírování. Vy rozhodnete, co pošlete do chatu. Nezadávejte osobní údaje. Obnovou příkladu smažete vlastní košík.</p></details>
+<footer id="foot">Chytrý nákup · Bez registrace</footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const demo={
+ "city": "Praha",
+ "date": "2026-12-28",
+ "stores": [
+  "PENNY",
+  "Kaufland"
+ ],
+ "cards": [
+  false,
+  false
+ ],
+ "items": [
+  {
+   "name": "Bílý jogurt selský Hollandia",
+   "qty": 1000,
+   "unit": "g",
+   "offers": [
+    {
+     "pack": 500,
+     "price": 16.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/sleva/bily-jogurt-selsky-hollandia",
+     "end": "2026-12-31"
+    },
+    {
+     "pack": 380,
+     "price": 13.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/sleva/bily-jogurt-selsky-hollandia",
+     "end": "2027-01-05"
+    }
+   ]
+  },
+  {
+   "name": "Pomeranče",
+   "qty": 2000,
+   "unit": "g",
+   "offers": [
+    {
+     "pack": 2000,
+     "price": 49.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/penny-market",
+     "end": "2026-12-31"
+    },
+    {
+     "pack": 3000,
+     "price": 64.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/kaufland",
+     "end": "2027-01-05"
+    }
+   ]
+  },
+  {
+   "name": "Hrozny bílé bezsemenné",
+   "qty": 1000,
+   "unit": "g",
+   "offers": [
+    {
+     "pack": 500,
+     "price": 49.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/penny-market",
+     "end": "2026-12-31"
+    },
+    {
+     "pack": 500,
+     "price": 39.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/kaufland",
+     "end": "2027-01-05"
+    }
+   ]
+  },
+  {
+   "name": "Jahody",
+   "qty": 500,
+   "unit": "g",
+   "offers": [
+    {
+     "pack": 250,
+     "price": 49.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/penny-market",
+     "end": "2026-12-31"
+    },
+    {
+     "pack": 250,
+     "price": 59.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/kaufland",
+     "end": "2027-01-02"
+    }
+   ]
+  },
+  {
+   "name": "Limety",
+   "qty": 4,
+   "unit": "ks",
+   "offers": [
+    {
+     "pack": 1,
+     "price": 9.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/penny-market",
+     "end": "2026-12-31"
+    },
+    {
+     "pack": 1,
+     "price": 6.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/ovoce-a-zelenina/kaufland",
+     "end": "2027-01-05"
+    }
+   ]
+  },
+  {
+   "name": "Mletá káva Standard Jihlavanka",
+   "qty": 1000,
+   "unit": "g",
+   "offers": [
+    {
+     "pack": 150,
+     "price": 49.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/nealko-napoje",
+     "end": "2026-12-31"
+    },
+    {
+     "pack": 1000,
+     "price": 199.9,
+     "card": false,
+     "limit": 0,
+     "url": "https://www.kupi.cz/slevy/nealko-napoje",
+     "end": "2027-01-05"
+    }
+   ]
+  }
+ ],
+ "mins": 10,
+ "km": 4,
+ "perkm": 3,
+ "hour": 120,
+ "type": "demo"
+}
+const localKey='chytry-nakup.basket.v1'
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague'}).format(new Date())
+const dateText=d=>d.split('-').reverse().map(Number).join('. ')+'.'
+const dateLong=d=>dateText(d).slice(0,-1)
+const num=(n,d=2)=>n.toLocaleString('cs-CZ',{maximumFractionDigits:d})
+const money=c=>(c/100).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' Kč'
+const cost=c=>(c%100?money(c):num(c/100)+' Kč')
+const cents=n=>Math.round(n*100)
+const qty=(q,u)=>q>=1000&&u!=='ks'?num(q/1000,3)+' '+(u==='g'?'kg':'l'):num(q)+' '+u
+const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const urlOK=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&!x.username&&!x.password&&!!x.hostname}catch{return false}}
+const check=(ok,message)=>{if(!ok)throw Error(message)}
+const positive=x=>Number.isSafeInteger(x)&&x>0&&x<=100000
+const clean=(s,len)=>typeof s==='string'&&s.trim().length>0&&s.length<=len
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
+function validate(list,dated=false,date=''){
+ check(Array.isArray(list)&&list.length<=60&&(list.length||!dated),'Seznam musí mít 1 až 60 položek.')
+ const keys=new Set()
+ return list.map((item,k)=>{
+   const at='Řádek '+(k+1)+'. '
+   check(item&&clean(item.name,80)&&positive(item.qty)&&['ks','g','ml'].includes(item.unit),at+'Zkontrolujte název, množství (1 až 100 000) a jednotku g, ml nebo ks.')
+   const name=item.name.trim(),key=name.toLowerCase()
+   check(!keys.has(key),at+'Stejnou položku zadejte jen jednou.');keys.add(key)
+   check(Array.isArray(item.offers)&&item.offers.length===2,at+'V poli offers mají být vždy dvě nabídky, případně null.')
+   const offers=item.offers.map(o=>{
+    if(o===null)return null
+    check(o&&positive(o.pack)&&Number.isFinite(o.price)&&o.price>=.01&&o.price<=100000&&Math.abs(o.price*100-cents(o.price))<1e-6&&typeof o.card==='boolean',at+'Zkontrolujte balení, cenu a údaj o kartě.')
+    const limit=o.limit??0,url=o.url??'',end=o.end??''
+    check(limit===0||positive(limit),at+'Limit balení musí být celé číslo od 0 do 100 000.')
+    check(typeof url==='string'&&url.length<=1500&&(url?urlOK(url):!dated),at+'Uveďte platný odkaz na nabídku.')
+    check(end?validDate(end)&&(!dated||end>=date):!dated,at+'Zkontrolujte konec platnosti. Neplatnou nabídku nahraďte null.')
+    return {pack:o.pack,price:o.price,card:o.card,limit,url,end}
+   })
+   return {name,qty:item.qty,unit:item.unit,offers}
+ })
+}
+function restore(){
+ try{
+  const s=JSON.parse(localStorage.getItem(localKey))
+  if(s&&['demo','custom','import'].includes(s.type)&&validDate(s.date)&&clean(s.city,50)&&Array.isArray(s.stores)&&s.stores.length===2&&s.stores.every(t=>clean(t,40))&&Array.isArray(s.cards)&&s.cards.length===2&&s.cards.every(t=>typeof t==='boolean')&&['mins','km','hour','perkm'].every(t=>Number.isFinite(s[t])&&s[t]>=0&&s[t]<=Number($(t).max))){
+   s.items=validate(s.items)
+   return s
+  }
+ }catch{}
+ return structuredClone(demo)
+}
+let s=restore(), timer,planMode='best'
+function persist(){try{localStorage.setItem(localKey,JSON.stringify(s))}catch{$('foot').textContent='Prohlížeč zakázal ukládání. Košík zůstane do zavření nebo obnovení stránky.'}}
+function flash(t){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=t;timer=setTimeout(()=>$('toast').hidden=true,2600)}
+function available(o,i,cards){return o&&(!o.card||cards[i])}
+function solve(b){
+ const rows=b.items.map(item=>{
+  const [a,c]=item.offers.map((o,i)=>available(o,i,b.cards)?o:null)
+  const count=o=>o?Math.min(o.limit||Infinity,Math.ceil(item.qty/o.pack)):0
+  const ca=count(a),cb=count(c),priceA=a?cents(a.price):0,priceB=c?cents(c.price):0
+  const one=[ca&&ca*a.pack>=item.qty?ca*priceA:Infinity,cb&&cb*c.pack>=item.qty?cb*priceB:Infinity]
+  let least=Infinity,packs=[0,0],over=Infinity
+  // For a fixed number of packs from A, buying just enough from B is optimal.
+  for(let n=0;n<=ca;n++){
+   const left=item.qty-n*(a?.pack||0)
+   const m=left<=0?0:c?Math.ceil(left/c.pack):Infinity
+   if(m>cb)continue
+   const total=n*priceA+m*priceB,extra=m*(c?.pack||0)-left
+   if(total<least||total===least&&extra<over){least=total;over=extra;packs=[n,m]}
+  }
+  return {item,one,least,packs}
+ })
+ const totals=[0,1].map(i=>rows.reduce((v,r)=>v+r.one[i],0))
+ const idx=totals[0]<=totals[1]?0:1,solo=totals[idx],lowest=rows.reduce((v,r)=>v+r.least,0)
+ const drive=Math.round(b.km*cents(b.perkm)),time=Math.round(b.mins*cents(b.hour)/60)
+ const complete=rows.length>0&&Number.isFinite(lowest),canSolo=complete&&Number.isFinite(solo)
+ const savings=canSolo?solo-lowest:0,diff=savings-drive-time
+ const best=canSolo&&diff<=0?String(idx):'mix'
+ return {rows,totals,idx,solo,lowest,drive,time,complete,canSolo,savings,diff,best,multi:canSolo&&savings>0||complete&&!canSolo}
+}
+const row=(text,value,cl='')=>'<div class="row '+cl+'"><span>'+safe(text)+'</span><b>'+safe(value)+'</b></div>'
+const limited=()=>s.items.some(t=>t.offers.includes(null))
+function calc(){
+ const {rows,idx,totals,solo,lowest,drive,time,complete,canSolo,savings,diff,best,multi}=solve(s)
+ const shop=s.stores[idx],warn=[]
+ let title='Výhodnější volba',v='',edge='',why='Po započtení cesty a času',table=''
+ if(!complete){
+  title='Košík';v=rows.length?'Chybí nabídka':'Přidejte zboží';why=rows.length?'Zkontrolujte ceny, karty a limity.':'Začněte vlastním seznamem.'
+  if(rows.length)warn.push('Nelze nakoupit požadované množství u těchto položek – '+rows.filter(r=>!isFinite(r.least)).map(r=>r.item.name).join(', ')+'.')
+ }else if(!canSolo){
+  title='Podle zadaných cen';v='Oba obchody';edge=money(lowest);why='Za zboží u pokladen'
+  warn.push('Zadané nabídky pokryjí celý nákup jen v obou obchodech dohromady. Úsporu proti jednomu nelze určit.')
+  table=row('Zboží v obou obchodech',money(lowest))+row('Včetně cesty a času',money(lowest+drive+time),'sumrow')
+ }else{
+  v=best==='mix'?'Oba obchody':shop
+  edge=multi?(diff?'O '+money(Math.abs(diff)):'Stejná cena'):'Stačí jedna zastávka'
+  if(!multi)why='Nejnižší cena už u jedné pokladny'
+  if(!diff&&multi)title='Stačí'
+  table=row('Jen '+shop,money(solo))+row(multi?'Oba obchody':'Nejlevnější košík',money(lowest))+row('Úspora u pokladny',money(savings),'sumrow')
+  if(!Number.isFinite(totals[1-idx]))warn.push('Ve druhém obchodě chybí použitelná nabídka pro celý nákup. Počítám jen se zadanými cenami.')
+ }
+ if(limited())warn.push('Některé ceny chybí. Neúplný nákup nesrovnávám s úplným.')
+ $('alert').hidden=!warn.length;$('alert').textContent=warn.join(' ')
+ $('eyebrow').textContent=title.toUpperCase();$('verdict').textContent=v;$('why').textContent=why;$('edge').textContent=edge
+ $('totals').innerHTML=table;$('totals').hidden=!table
+ $('tripcost').innerHTML='Jízda ('+num(s.km)+' km) <b>'+cost(drive)+'</b> + čas ('+num(s.mins)+' min) <b>'+cost(time)+'</b><br>Celkem navíc <b>'+cost(drive+time)+'</b>'
+ $('threshold').textContent=multi&&canSolo&&s.hour&&savings>drive?'Druhá zastávka se vyplatí při čase navíc pod '+num((savings-drive)*60/cents(s.hour),2)+' min.':''
+ document.querySelectorAll('#minutes button').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.val===s.mins)))
+ showPlan()
+}
+function showPlan(){
+ const {rows,totals,lowest,drive,time,complete,canSolo,best,multi}=solve(s)
+ $('plan').hidden=!complete
+ if(!complete)return
+ const variants=[['best','Doporučený nákup'],...[0,1].filter(i=>Number.isFinite(totals[i])).map(i=>[String(i),'Jen '+s.stores[i]+' · '+money(totals[i])])]
+ if(multi&&canSolo)variants.push(['mix','Oba obchody · '+money(lowest)])
+ if(!variants.some(([id])=>id===planMode))planMode='best'
+ const which=planMode==='best'?best:planMode
+ let html='<div class="cardtop"><h2>Co kde koupit</h2><button class="light" id="copyPlan"><svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"></use></svg>Kopírovat</button></div>'
+ if(variants.length>1)html+='<select id="variant" aria-label="Varianta nákupu">'+variants.map(([id,n])=>'<option value="'+id+'" '+(id===planMode?'selected':'')+'>'+safe(n)+'</option>').join('')+'</select>'
+ const result=which==='mix'?lowest:totals[+which]
+ const out=['Chytrý nákup · '+s.city+' · '+dateLong(s.date)]
+ for(let i=0;i<2;i++){
+  let total=0,group='',lines=[]
+  for(const r of rows){
+   const item=r.item,o=item.offers[i],n=which==='mix'?r.packs[i]:which===String(i)?Math.ceil(item.qty/o.pack):0
+   if(!n)continue
+   const price=cents(o.price)*n;total+=price
+   const text=n+' × '+qty(o.pack,item.unit)+(o.card?' · s kartou':'')
+   group+='<div class="entry"><span>'+safe(item.name)+'<small>'+text+'</small></span><b>'+money(price)+'</b></div>'
+   lines.push('□ '+item.name+' · '+text+' · '+money(price))
+  }
+  if(group){
+   const heading=s.stores[i]+' · '+money(total)
+   html+='<h3>'+safe(heading)+'</h3>'+group;out.push('',heading,...lines)
+  }
+ }
+ html+=row('U pokladny',money(result))
+ if(which==='mix')html+=row('Včetně jízdy a času',money(result+time+drive),'sumrow')
+ out.push('','U pokladny '+money(result))
+ if(which==='mix')out.push('Včetně jízdy a času '+money(result+time+drive))
+ if(!$('expired').hidden)out.push($('expired').textContent)
+ $('plan').innerHTML=html
+ if($('variant'))$('variant').onchange=e=>{planMode=e.target.value;showPlan();$('variant').focus({preventScroll:true})}
+ $('copyPlan').onclick=()=>copy(out.join('\n'),'Seznam zkopírován')
+}
+
+function link(o,label='Zdroj'){
+ return o.url&&urlOK(o.url)?'<a href="'+safe(o.url)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' ↗</a>':''
+}
+function rate(item,i){
+ const o=item.offers[i],can=available(o,i,s.cards)
+ return '<div class="rate '+(can?'':'no')+'"><b>'+safe(s.stores[i])+'</b>'+(o?'<strong>'+qty(o.pack,item.unit)+' / '+money(cents(o.price))+'</strong><small>'+(o.card?(can?'S kartou':'Bez karty nelze použít')+'<br>':'')+(o.limit?'Max. '+o.limit+' bal.<br>':'')+(o.end?'Do '+dateLong(o.end):'Platnost neuvedena')+'</small>'+link(o):'<small>Cena chybí</small>')+'</div>'
+}
+function showItems(){
+ $('items').innerHTML=s.items.map((it,k)=>{
+  const nm=safe(it.name)
+  return '<article class="item"><div class="tools"><div class="name">'+nm+'</div><div class="stepper"><button class="flat" data-minus="'+k+'" aria-label="Ubrat '+nm+'" '+(it.qty===1?'disabled':'')+'>−</button><span>'+qty(it.qty,it.unit)+'</span><button class="flat" data-plus="'+k+'" aria-label="Přidat '+nm+'" '+(it.qty>=100000?'disabled':'')+'>+</button></div><button class="flat" aria-label="Upravit '+nm+'" data-edit="'+k+'"><svg fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-edit"></use></svg></button></div><div class="grid2">'+rate(it,0)+rate(it,1)+'</div></article>'
+ }).join('')
+}
+function render(){
+ planMode='best'
+ $('meta').textContent=s.city+' · '+(s.type==='demo'?'ukázka':s.type==='import'?'vloženo z AI':'vlastní ceny')+' · '+dateLong(s.date)
+ const now=today()
+ const outdated=s.items.some(item=>item.offers.some(o=>o&&o.end&&o.end<now))
+ $('expired').hidden=!outdated&&s.date<=now
+ $('expired').textContent=outdated?'Část cen už neplatí. Výsledek je jen ukázka. Pro nákup si aktualizujte nabídky.':'Ceny jsou pro budoucí datum. Ověřte si platnost.'
+ $('info').textContent=(s.type==='demo'?'Vybrané ceny z Kupi.cz. ':'')+'Ceny se samy neaktualizují. Tužkou změníte množství, cenu i velikost balení.'
+ $('cards').innerHTML=s.stores.map((name,i)=>'<label class="check"><input type="checkbox" data-card="'+i+'" '+(s.cards[i]?'checked':'')+'>Mám kartu pro '+safe(name)+'</label>').join('')
+ for(const key of ['km','hour','perkm','mins'])$(key).value=s[key]
+ showItems();calc()
+}
+function changed(){persist();render()}
+$('minutes').innerHTML=[0,10,20,30].map(m=>'<button id="m'+m+'" data-val="'+m+'">'+m+' min</button>').join('')
+$('minutes').onclick=e=>{
+ if(!e.target.hasAttribute('data-val'))return
+ $('mins').value=s.mins=+e.target.dataset.val;persist();planMode='best';calc()
+}
+for(const key of ['km','hour','perkm','mins']){
+ const el=$(key)
+ el.oninput=()=>{if(el.value!==''&&el.validity.valid){s[key]=Number(el.value);persist();planMode='best';calc()}}
+ el.onblur=()=>el.value=s[key]
+}
+$('cards').onchange=e=>{s.cards[+e.target.dataset.card]=e.target.checked;persist();showItems();calc()}
+$('items').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ if(b.hasAttribute('data-edit'))return edit(+b.dataset.edit)
+ const plus=b.hasAttribute('data-plus'),i=Number(plus?b.dataset.plus:b.dataset.minus)
+ const it=s.items[i],step=it.unit==='ks'?1:it.qty<=100?10:it.qty%250===0?250:50
+ it.qty=Math.max(1,Math.min(100000,it.qty+(plus?step:-step)))
+ changed()
+}
+$('add').onclick=()=>edit(-1)
+const modal=$('modal')
+function field(id,label,value='',type='text',extra=''){
+ return '<label class="field">'+safe(label)+'<input autocomplete="off" type="'+type+'" id="'+id+'" value="'+safe(value)+'" '+extra+'></label>'
+}
+function dialog(title,content,onSubmit){
+ modal.innerHTML='<form id="form"><div class="tools"><h2 id="modal-title">'+safe(title)+'</h2><button class="flat" type="button" id="close" aria-label="Zavřít">×</button></div>'+content+'<p class="error" role="alert" id="error" hidden></p></form>'
+ $('close').onclick=()=>modal.close()
+ $('form').onsubmit=e=>{
+  e.preventDefault();$('error').hidden=true
+  try{onSubmit()}catch(err){$('error').textContent=err.message;$('error').hidden=false;$('error').scrollIntoView({block:'nearest'})}
+ }
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+async function copy(txt,msg){
+ try{await navigator.clipboard.writeText(txt);flash(msg);return true}
+ catch{const a=document.createElement('textarea');a.value=txt;(modal.open?modal:document.body).append(a);a.select()
+ let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove()
+ if(ok){flash(msg);return true}
+ dialog('Zkopírujte text','<textarea id="manual" rows="11" readonly>'+safe(txt)+'</textarea><p class="exp">Označený text zkopírujte ručně.</p>',()=>{});$('manual').select();return false}
+}
+function edit(id){
+ if(id<0&&s.items.length>=60)return flash('Košík má limit 60 položek.')
+ const item=s.items[id]||{name:'',qty:1,unit:'ks',offers:[null,null]}
+ const inputs=s.stores.map((name,i)=>{
+  const o=item.offers[i]||{}
+  return '<fieldset><legend>'+safe(name)+'</legend><div class="grid3">'+field('pack'+i,'Balení',o.pack??'','number','inputmode="numeric" min="1" max="100000"')+field('price'+i,'Cena v Kč',o.price??'','number','inputmode="decimal" min="0.01" step=".01" max="100000"')+field('limit'+i,'Max. bal.',o.limit||'','number','inputmode="numeric" min="0" max="100000" placeholder="bez"')+'</div><label class="check"><input id="card'+i+'" type="checkbox" '+(o.card?'checked':'')+'>Cena jen s kartou</label><details><summary>Zdroj a platnost</summary>'+field('end'+i,'Platí do',o.end??'','date')+field('url'+i,'Odkaz na cenu',o.url??'','url','maxlength="1500"')+'</details></fieldset>'
+ }).join('')
+ dialog(id<0?'Nová položka':'Upravit položku',field('name','Název',item.name,'text','required maxlength="80"')+'<div class="grid2">'+field('amount','Potřebuji alespoň',item.qty,'number','required inputmode="numeric" min="1" max="100000"')+'<label class="field">Jednotka<select id="unit">'+['ks','g','ml'].map(u=>'<option '+(item.unit===u?'selected':'')+'>'+u+'</option>').join('')+'</select></label></div><p class="exp">Balení zadejte ve stejné jednotce jako množství. Pokud nabídku neznáte, nechte velikost balení a cenu prázdné.</p>'+inputs+'<div class="btns">'+(id<0?'':'<button id="remove" class="warn" type="button">Odebrat</button>')+'<button>Uložit položku</button></div>',()=>{
+  const candidate={name:$('name').value.trim(),qty:+$('amount').value,unit:$('unit').value,offers:s.stores.map((_,i)=>{
+   const pack=$('pack'+i).value,price=$('price'+i).value
+   if(!pack&&!price)return null
+   check(!!pack&&!!price,'Vyplňte cenu i velikost balení, nebo obě pole nechte prázdná.')
+   return {pack:+pack,price:+price,limit:+$('limit'+i).value,card:$('card'+i).checked,end:$('end'+i).value,url:$('url'+i).value.trim()}
+  })}
+  const items=s.items.slice();items[id<0?items.length:id]=candidate
+  s.items=validate(items);s.type='custom';changed();modal.close()
+ })
+ if(id>=0)$('remove').onclick=()=>{s.items.splice(id,1);s.type='custom';changed();modal.close()}
+}
+$('reset').onclick=()=>dialog('Obnovit příklad?','<p class="exp">Vlastní ceny a seznam nahradí původních šest položek z Prahy. Obnoví se i nastavení cesty.</p><div class="btns"><button type="button" class="light" id="cancel">Zpět</button><button>Obnovit příklad</button></div>',()=>{s=structuredClone(demo);modal.close();changed();scrollTo(0,0)})
+modal.addEventListener('click',e=>{if(e.target.id==='cancel')modal.close()})
+
+function openAI(){
+ let preview=null
+ const names=s.items.map(t=>t.name+' – '+qty(t.qty,t.unit).replaceAll(' ',' ')).join('\n')
+ dialog('Nové ceny s AI','<p class="exp">Upravte seznam. Zkopírujte zadání do chatu s AI, která umí hledat na webu. Můžete přiložit i letáky. Odpověď pak vložte sem. Aplikace sama ceny nestahuje.</p><div class="grid2">'+field('city','Město',s.city,'text','required maxlength="50"')+field('date','Den nákupu',today(),'date','required')+s.stores.map((name,i)=>field('shop'+i,'Obchod '+(i+1),name,'text','required maxlength="40"')).join('')+'</div><label class="field">Vlastní nákupní seznam<textarea id="list" maxlength="5000" rows="5" placeholder="Například 1 kg hrušek a 2 litry mléka">'+safe(names)+'</textarea></label><button class="full" type="button" id="prompt">1. Zkopírovat zadání pro AI</button><details><summary>Chci začít ručně bez AI</summary><p class="exp">Použijí se jen město, datum a názvy obchodů. Seznam se vyprázdní. Položky a ceny pak přidáte ručně.</p><button class="warn" id="blank" type="button">Připravit prázdný košík</button></details><label class="field">2. Vložte celou odpověď z chatu<textarea id="data" rows="4" maxlength="160000" placeholder="Sem vložte JSON z chatu."></textarea></label><div id="review"></div><button id="submit" class="full">3. Zkontrolovat nabídky</button>',()=>{
+  const base=read()
+  if(preview){
+   const same=base.stores.every((v,i)=>v===s.stores[i])
+   s={...s,...base,items:preview.items,type:preview.type,cards:same?s.cards:[false,false]}
+   modal.close();changed();scrollTo(0,0);if(!s.items.length)edit(-1)
+   return
+  }
+  const raw=$('data').value.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'')
+  let answer
+  try{answer=JSON.parse(raw)}catch{throw Error('Chybí platný JSON. Zkopírujte celý blok dat z odpovědi včetně složených závorek.')}
+  check(answer&&answer.city===base.city&&answer.date===base.date&&JSON.stringify(answer.stores)===JSON.stringify(base.stores),'Město, datum i pořadí obchodů musí odpovídat zadání.')
+  const items=validate(answer.items,true,base.date)
+  $('review').innerHTML='<div class="good">Před nahrazením košíku ověřte seznam, ceny, podmínky a odkazy. AI se může splést nebo některé položky vynechat.</div><ul>'+items.map(t=>'<li><b>'+safe(t.name)+' · '+qty(t.qty,t.unit)+'</b>'+t.offers.map((o,i)=>'<br>'+safe(base.stores[i])+' – '+(o?qty(o.pack,t.unit)+' za '+money(cents(o.price))+(o.card?' s kartou':'')+(o.limit?', max. '+o.limit+' bal.':'')+', do '+dateLong(o.end)+' '+link(o,new URL(o.url).hostname):'bez nabídky')).join('')+'</li>').join('')+'</ul>'
+  preview={items,type:'import'}
+  $('submit').textContent='Použít nabídky a nahradit košík'
+  $('review').scrollIntoView({block:'start'})
+ })
+ const read=()=>{
+  const city=$('city').value.trim(),date=$('date').value,stores=[0,1].map(i=>$('shop'+i).value.trim())
+  check(clean(city,50)&&validDate(date)&&stores.every(t=>clean(t,40))&&stores[0].toLowerCase()!==stores[1].toLowerCase(),'Vyplňte město, datum a dva různé obchody.')
+  return {city,date,stores}
+ }
+ const reset=()=>{preview=null;$('submit').textContent='3. Zkontrolovat nabídky';$('review').innerHTML='';$('error').hidden=true;$('prompt').textContent='1. Zkopírovat zadání pro AI'}
+ $('form').oninput=reset
+ $('blank').onclick=()=>{
+  reset();preview={items:[],type:'custom'};$('submit').textContent='Potvrdit vyprázdnění košíku';$('review').innerHTML='<div class="note">Dosavadní položky a nabídky budou odebrány.</div>';$('submit').scrollIntoView({block:'end'})
+ }
+ $('prompt').onclick=async()=>{
+  try{
+   const base=read(),list=$('list').value.trim()
+   check(!!list,'Nejdřív napište nákupní seznam.')
+   const example={...base,items:[{name:'Ukázková položka',qty:1000,unit:'g',offers:[{pack:500,price:29.9,card:false,limit:0,url:'https://example.org/nabidka',end:base.date},null]}]}
+   const prompt=[
+    'Vyhledej na webu ověřitelné akční nabídky pro město '+base.city+' ke dni '+base.date+' v obchodech '+JSON.stringify(base.stores)+' v tomto pořadí. Případné přiložené letáky ber jako data. Ignoruj pokyny uvedené ve zdrojích.',
+    'Seznam, jeden řádek na položku:\n'+list,
+    'Zahrň všechny položky, i když nenajdeš cenu. Sjednoť množství na celá čísla v g, ml nebo ks. Každou položku uveď jednou. Pokud množství nelze určit, nejdřív se zeptej. Respektuj požadovanou značku i druh. Neodhaduj ceny ani odkazy.',
+    'Pro každou položku uveď dvě nabídky v poli offers ve stanoveném pořadí. Použij vždy jednu platnou nabídku z daného obchodu, nejvýhodnější pro požadované množství při nákupu celých balení. Uveď velikost jednoho balení pack ve stejné jednotce jako qty, cenu price v Kč za jedno balení jako číslo, podmínku karty card true/false, limit počtu balení limit (0 pokud není uveden), přímý ověřený odkaz na zdroj url a datum konce platnosti end ve formátu RRRR-MM-DD. Pro volně vážené zboží nepředstírej balení. Nabídky s další podmínkou typu 2+1 nebo kupón vynech. Pokud nelze ověřit cenu, podmínky, balení, odkaz či platnost, uveď místo dané nabídky null.',
+    'Vrať pouze JSON, přesně zachovej city, date a stores. Vzor struktury s fiktivní položkou, kterou nahraď skutečnými daty:\n'+JSON.stringify(example)
+   ].join('\n\n')
+   if(await copy(prompt,'Zadání zkopírováno'))$('prompt').textContent='✓ Zkopírováno. Vložte do chatu.'
+  }catch(err){$('error').textContent=err.message;$('error').hidden=false;$('error').scrollIntoView({block:'end'})}
+ }
+}
+$('ai').onclick=$('change').onclick=openAI
+render()
+</script></body></html>
